@@ -883,15 +883,14 @@ print(fruit1 | fruit2)
 
 fruit1={"банан", "апельсин", "абрикос", "яблоко"}
 fruit2={"вишня", "арбуз", "дыня", "абрикос"}
-fruits2=fruit1.intersection(fruit2)
-print(fruit2)
-
+fruits=fruit1.intersection(fruit2)
+print(fruits)
 print(fruit1 & fruit2)
 
 fruit1={"банан", "апельсин", "абрикос", "яблоко"}
 fruit2={"вишня", "арбуз", "дыня", "абрикос"}
-fruits3=fruit1.difference(fruit2)
-print(fruits3)
+fruits=fruit1.difference(fruit2)
+print(fruits)
 
 
 print(fruit1-fruit2)
@@ -994,17 +993,749 @@ print(integ)
 # print ("завершение программы")
 
 
-try: 
-    age=int(input ("Введите возраст"))
-    if age> 100 or age<1:
-        raise Exception("неккоретный ввод")
-    print(age)
-except ValueError:
-    print("Введены неккоректные данные")
-except Exception as e:
-    print(e)
-finally:
-    print ("Завершение программы")
+# try: 
+#     age=int(input ("Введите возраст: "))
+#     if age> 100 or age<1:
+#         raise Exception("неккоретный ввод")
+#     print(age)
+# except ValueError:
+#     print("Введены неккоректные данные")
+# except Exception as e:
+#     print(e)
+# finally:
+#     print ("Завершение программы")
+
+
+
+
+
+
+
+
+
+
+
+# словарь - это неупорядоченная коллекция в виде пар "ключ-значение"
+
+# set1=set()
+
+
+dict1={}
+print(dict1)
+
+
+
+dictfruits={1:"Банан", 2:"Яблоко"}
+print(dictfruits)
+
+
+
+
+
+
+
+print(dictfruits[1])
+print(dictfruits[2])
+
+a=dictfruits.get(2)
+print(a)
+
+
+
+
+dictfruits[3]="Киви"
+print(dictfruits)
+
+
+
+dictfruits[2]="Орендж"
+print(dictfruits)
+
+
+
+
+del dictfruits[1]
+print(dictfruits)
+
+
+
+pop=dictfruits.pop(3)
+print(pop)
+print(dictfruits)
+
+
+popitem=dictfruits.popitem()
+print(popitem)
+print(dictfruits)
+
+another=dict(name="Анастасия", age=56)
+print(another.clear)
+
+
+f={1:1,2:2,3:3}
+print(1 in f)
+print(4 in f)
+
+
+
+dict_keys=f.keys()
+dict_values=f.values()
+print(dict_keys)
+print(dict_values)
+
+
+print(list(dict_values))
+for i in dict_values:
+    print(i)
+
+
+f.update({"city":"MOCKVA"})
+print(f)
+
+students={
+    "German":{"age":5},
+    "Fil":{"age":"15"}
+}
+print(students)
+
+
+
+# итерируемая коллекция-струкутра данных по которой проходит цикл
+# for временная_переменная in итеррируемая коллекция:
+#     блок кода
+number=[1,2,3,4,5,6]
+for num in number:
+    if num%2==0: print("Четное")
+    else: print("Нечетное")
+
+
+for i in range(5):
+    print(i)
+
+s=[1,2,3,4,5,6]
+for i in s:
+    if i%2==0: print("Четное")
+    else: print("Нечетное")
+
+
+s=[1,2,3,4,5,6]
+for i in range(2,101,2):
+    print(i)
+
+
+
+
+# while условие:
+#     блок кода
+
+
+# passw="12345qwerty"
+# inputpass=input("Введите пароль: ")
+# while inputpass != passw:
+#     print("пароль неверный")
+#     inputpass=input("Введите пароль: ")
+# print("доступ разрешен")
+
+
+while True:
+    print("бесконенчный цикл")
+    break
+
+for i in range(6):
+    if i == 3:
+        print ("выход из цикла")
+        break
+print(i)
+
+
+for i in range(1,11):
+    if i%2 == 0:
+        continue
+    print(i)
+
+for i in range(1,3):
+    for j in range(1,5):
+        print(i,j)
+
+num=[i*2 for i in range(6)]
+print(num)
+
+num={i: i*2 for i in range(6)}
+print(num)
+
+
+for i in num.keys():
+    for j in num.values():
+        print(i, j)
+
+
+# Функция
+# def имя_функция([параметры]):
+#     блок кода, который выполняет функция
+
+
+def print_hello():
+    print("Привет")
+
+print_hello()
+print_hello()
+print_hello()
+
+def bye():
+    print("Пока")
+
+bye()
+
+def a():
+    def b():
+        print("b")
+    def c():
+        print("c")
+    b()
+    c()
+
+a()
+# b() недоступно для вызова потому что она локальная
+
+def a():
+    print("ф")
+def b():
+    print("р")
+def main():
+    a()
+    b()
+main()
+
+
+a=7
+print(a,5)
+
+def print_pers(name):
+    print (f"Привет {name}")
+
+print_pers("Анастасия")
+
+
+def print_pers (name, age) :
+    print(f"Возраст {age} Имя {name}")
+
+print_pers("fil",34)
+print_pers(13,"Анастасия")
+
+
+# значения по умолчанию
+def person(name,age,city="Moscow"):
+    print(f"Возраст {age} Имя {name} ГОРОД {city}")
+
+
+person("Анна",45, "Кисловодск")
+person("Анна",45)
+
+
+# def person(name,age,city="Moscow"):  сначала идут обязательные параметры, а потом необязательные!
+#     print(f"Возраст {age} Имя {name} ГОРОД {city}")
+
+
+# person("Анна",45, "Кисловодск")
+# person("Анна",45)
+
+def person(name=None,city="Moscow"):
+    print(f"Имя {name} Город {city}")
+
+
+person("Анна", "Кисловодск")
+person("Анна")
+person("Кисловодск")
+person()
+person(city="hdhd")
+
+
+def bird(vid,poper):
+    print(f"Вид {vid}, Поперение {poper}")
+
+bird(poper="Красивое",vid="Попугайский")  
+
+
+def sum(*numbers):
+    res=0
+    for n in numbers:
+        res+=n
+    print(f"sum {res}")
+
+
+sum(1,2,3,4)
+sum(1,2)
+sum(3,4,5,6,7,2,4,5,6)
+
+
+# def имя_функции ([параметры]):
+#     блок кода, который выполняет функция
+#     return возвращаемое_значение
+
+
+
+def message():
+    return "Привет П2!"
+
+print(message())
+
+
+def sum(a,b):
+    return a+b
+print(sum(3,4))
+
+def multiply(a,b):
+    return a-b
+print(multiply(3,4))
+
+def double(a):
+    s=2*a
+    f=a*8
+    return s, f
+print(double(4))
+
+def print_pers (name, age):
+    if age>120 or age<1:
+        print ("Неккоретный возраст")
+        return
+    print(f"Имя {name} Возраст {age}")
+print_pers("Анастасия",34)
+print_pers("aHHa", 130)
+
+
+
+
+
+
+
+
+
+
+
+# Функция как тип или результат другой финкции
+
+
+def say_hello():
+    print("hello")
+
+message=say_hello
+message()
+
+# Функция как параметр функции
+
+def oper(a,b,operaion):
+    res=operaion(a, b)
+    print(res)
+
+def sum(a,b):
+    return a+b
+
+print(oper(3,4,sum))
+
+
+def oper(a,b,c,operaion):
+    res=operaion(a,b,c)
+    print(res)
+
+#
+
+def sum(a,b,c):
+    return a+b+c
+
+# def s(a,b):
+#   return a-b
+
+oper(3,4,4,sum )
+# oper(3,4,s)
+
+# Функция как результат функции
+# Фабрика функций
+# def s(a,b):
+#   return a-b
+def s(a,b):
+    return a-b
+
+def select(ch):
+    if ch == 1:
+        return sum
+    else:
+        return s
+
+
+name="AHHA"
+
+def hel():
+    print(f"helli {name}")
+hel()
+
+def hel1():
+    print(f"helli {name}")
+hel1()
+
+print (name)
+
+a=name
+
+li1=[name]
+
+def hel_local():
+    global name
+    name="НАСТЯ"
+    print(f"helli {name}")
+hel_local()
+
+
+def hel_():
+    print(f"helli {name}")
+hel_()
+
+
+
+def a():
+    n=6
+    def s():
+        nonlocal n
+        n+=25
+        print(n)
+    return s
+
+
+zam=a()
+zam()
+zam()
+
+
+
+
+def double(x):
+    return x*2
+
+double(4)
+
+double=lambda x:x*2
+print(double(4))
+
+
+def add(sum1):
+    return sum1*12
+
+print(add(12))
+
+add=lambda sum1:sum1*12
+print(add(4))
+
+
+
+words=["банан", "арбуз", "дыня"]
+res=sorted(words,key=lambda x: len(x))
+print(res)
+
+
+
+
+price=[100,300,500,7000]
+
+def a(x):
+    return x*0.8
+
+print(list(map(a,price)))
+
+prices=[100,300,500,7000]
+new_prices=list(map(lambda price:price *0.8,prices))
+print(new_prices)
+
+
+
+
+print('\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n')
+
+# open("file: FileDescriptorOrPath,
+#     mode: OpenTextMode = "r",
+#     buffering: int = -1,
+#     encoding: str | None = None,
+#     errors: str | None = None,
+#     newline: str | None = None,
+#     closefd: bool = True,
+#     opener: _Opener | None = None")
+
+# f=open("file.txt", "w")
+# print(f)
+# f.close()
+
+
+# with open("file1.txt", "w",encoding="utf-8") as file:
+#     file.write("Привет, как дела?\n")
+#     file.write("Привет, как дела?\n")
+#     file.write(str(43))
+
+
+# with open("file1.txt", "w",encoding="utf-8") as f1:
+#     numbers=["1","2","3"]
+#     print("Первая строка",file=f1)
+
+# with open("file1.txt", "w",encoding="utf-8") as f1:
+#     numbers=["1","2","3"]
+#     print("Первая строка")
+
+
+# with open("file1.txt", "r",encoding="utf-8") as f1:
+#     print(f1.read())
+
+
+# with open("file1.txt", "r",encoding="utf-8") as f1:
+#     print(f1.readline())
+
+
+# with open("file1.txt", "r",encoding="utf-8") as f1:
+#     print(f1.readlines())
+
+
+# with open("file1.txt", "a",encoding="utf-8") as f1:
+#     f1.write("Привет, как дела?\n")
+
+
+# with open("file2.txt", "r+",encoding="utf-8") as f2:
+#     print(f2.read())
+#     f2.write("Привет, как дела?\n")
+
+
+# with open("file2.txt","r+b") as f2:
+#     print(f2.seek(-4,2))
+#     print(f2.tell())
+#     print(f2.read(1))
+
+
+
+
+import os
+
+print(os.getcwd())
+print(os.listdir())
+print(os.listdir('/Users/pincu/OneDrive/Desktop/Ucheba/Python'))
+
+
+print(os.mkdir('/Users/pincu/OneDrive/Desktop/Ucheba/Python/Practos99.py'))
+print(os.makedirs('/Users/pincu/OneDrive/Desktop/Ucheba/Python/Practos0.py'))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
